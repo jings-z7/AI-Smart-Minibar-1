@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Smart Minibar | Hotel 11 Smart Hospitality</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">MB</div>
+      <div>
+        <h1>AI Smart Minibar</h1>
+        <p class="subtitle">Hotel 11 Taipei Flagship · IoT + AI Hospitality Platform</p>
+      </div>
+    </div>
+    <div class="status-pill" id="api-status">
+      <span class="dot"></span>
+      <span>Checking Worker API...</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card auth-card">
+      <div class="card-header">
+        <h2>快速身份切換與登入 (RBAC &amp; Guest Portal)</h2>
+        <span class="badge" id="current-role-badge">未登入 (訪客預覽)</span>
+      </div>
+      <div class="auth-grid">
+        <div class="quick-roles">
+          <p class="muted">一鍵測試角色 (Demo 密碼: <code>Password123!</code>)：</p>
+          <div class="btn-group">
+            <button class="btn btn-secondary" data-staff="hotel11_admin">Hotel Admin (廖昱甄)</button>
+            <button class="btn btn-secondary" data-staff="frontdesk11">Front Desk (張靖敏)</button>
+            <button class="btn btn-secondary" data-staff="housekeeping11">Housekeeping</button>
+            <button class="btn btn-secondary" data-guest="BK-2026-1101" data-code="1101">房客 1101 (Alex Chen)</button>
+          </div>
+        </div>
+        <div class="session-info" id="session-info">
+          尚未登入，請點選左側任一角色測試 <code>/api/v1/auth/login</code> 或 <code>/api/v1/auth/guest-login</code>。
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">線上 IoT 智慧托盤</span>
+        <strong class="stat-value" id="stat-devices">-</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">待補貨槽位 (Restock Tasks)</span>
+        <strong class="stat-value warning" id="stat-restock">-</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">今日消費事件</span>
+        <strong class="stat-value" id="stat-events">-</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">累計消費金額 (TWD)</span>
+        <strong class="stat-value accent" id="stat-revenue">-</strong>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div class="card">
+        <div class="card-header">
+          <h2>客房智慧 Minibar 即時監控</h2>
+          <div class="room-tabs" id="room-tabs"></div>
+        </div>
+        <div id="room-meta" class="room-meta"></div>
+        <div id="slots-grid" class="slots-grid"></div>
+      </div>
+
+      <div class="side-column">
+        <div class="card">
+          <div class="card-header">
+            <h2>房務補貨任務 (Housekeeping)</h2>
+          </div>
+          <ul id="restock-list" class="event-list"></ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>IoT 即時感測事件流</h2>
+          </div>
+          <ul id="events-list" class="event-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
