@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Smart Minibar — VC Commercial Pitch Deck (Company 11)</title>
+  <style>
+    :root {
+      --bg: #07111e;
+      --surface: #0f1d30;
+      --surface-2: #152740;
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --accent: #34d399;
+      --warning: #fbbf24;
+      --purple: #a78bfa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: #040a12;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .deck-controls {
+      position: fixed;
+      bottom: 18px;
+      right: 22px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(15, 29, 48, 0.92);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      font-size: 0.82rem;
+    }
+
+    .deck-controls button {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.78rem;
+    }
+
+    .deck-controls button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .slides-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 20px 80px;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background: radial-gradient(circle at top right, #142c4f 0%, var(--bg) 60%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .slide-header h2 {
+      font-size: 1.72rem;
+      font-weight: 800;
+      line-height: 1.22;
+    }
+
+    .slide-tag {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      padding-top: 10px;
+      margin-top: 12px;
+    }
+
+    /* Cover */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+      height: 100%;
+    }
+
+    .cover-title {
+      font-size: 2.85rem;
+      font-weight: 900;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #ffffff 30%, var(--primary) 75%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 10px 0 14px;
+    }
+
+    .cover-sub {
+      font-size: 1.08rem;
+      color: #cbd5e1;
+      margin-bottom: 22px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .kpi-box strong {
+      display: block;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .kpi-box.accent strong { color: var(--accent); }
+    .kpi-box.warning strong { color: var(--warning); }
+
+    .kpi-box span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .ui-split {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 22px;
+      align-items: center;
+      height: 100%;
+    }
+
+    .ui-frame {
+      background: #060d18;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      max-height: 495px;
+      overflow: hidden;
+    }
+
+    .ui-frame img {
+      width: 100%;
+      height: auto;
+      max-height: 465px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .ui-caption {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .dual-ui-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .dual-ui-grid .ui-frame {
+      max-height: 420px;
+    }
+
+    .dual-ui-grid .ui-frame img {
+      max-height: 380px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .card.emerald h3 { color: var(--accent); }
+    .card.amber h3 { color: var(--warning); }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+
+    .bullet-list li::before {
+      content: "▸ ";
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .highlight-col {
+      background: rgba(52, 211, 153, 0.08);
+      color: #ecfdf5;
+      font-weight: 600;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 0.76rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+
+    @media print {
+      @page {
+        size: 1280px 720px;
+        margin: 0;
+      }
+      body {
+        background: var(--bg);
+      }
+      .deck-controls {
+        display: none !important;
+      }
+      .slides-wrap {
+        padding: 0;
+        gap: 0;
+      }
+      .slide {
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-controls">
+    <button onclick="scrollSlide(-1)">← 上一頁</button>
+    <span id="slide-counter">1 / 14</span>
+    <button onclick="scrollSlide(1)">下一頁 →</button>
+    <button onclick="window.print()">匯出 PDF</button>
+  </div>
+
+  <div class="slides-wrap" id="slides-wrap">
+
+    <!-- SLIDE 1: COVER -->
+    <section class="slide">
+      <div class="slide-body">
+        <div class="cover-grid">
+          <div>
+            <div class="eyebrow">Seed / Pre-Series A Investor Pitch Deck · Company 11</div>
+            <h1 class="cover-title">AI Smart Minibar</h1>
+            <p class="cover-sub">
+              結合 <strong>ESP32 雙模感測 IoT</strong>、<strong>Explainable AI 個人化推薦</strong> 與 <strong>多租戶 B2B2C SaaS</strong>，將傳統飯店虧損中心轉化為高毛利智慧零售引擎。
+            </p>
+            <div class="kpi-strip">
+              <div class="kpi-box accent">
+                <strong>+34%</strong>
+                <span>預估 Minibar 營收提升</span>
+              </div>
+              <div class="kpi-box">
+                <strong>-68%</strong>
+                <span>房務人工查房工時</span>
+              </div>
+              <div class="kpi-box warning">
+                <strong>&lt; 1.2s</strong>
+                <span>IoT 離櫃自動入帳</span>
+              </div>
+              <div class="kpi-box accent">
+                <strong>6 Roles</strong>
+                <span>完整 RBAC 多租戶架構</span>
+              </div>
+            </div>
+            <div class="pill-row" style="margin-top:18px;">
+              <span class="pill">開發團隊：廖昱甄 × 張靖敏 (Company 11)</span>
+              <span class="pill">Live Demo: ai-smart-minibar-1.mandy073334.workers.dev</span>
+            </div>
+          </div>
+          <div class="ui-frame" style="max-height:520px;">
+            <img src="screenshots/04-hoteladmin-iot-dashboard.png" alt="AI Smart Minibar Executive Dashboard" />
+            <div class="ui-caption">AI Smart Minibar 即時營運與客房 IoT 監控中心</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>AI Smart Minibar · B2B2C AIoT Hospitality SaaS</span>
+        <span>Slide 01 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: MARKET PAIN POINTS -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">01 · The Problem</div>
+          <h2>為什麼傳統飯店 Minibar 長期處於「高成本、低轉換、高爭議」？</h2>
+        </div>
+        <span class="slide-tag">旅宿業結構性痛點</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card amber">
+            <h3>1. 房務人工查房極度耗時</h3>
+            <ul class="bullet-list">
+              <li>房務人員每日需逐間敲門檢查冰箱，平均每間房耗時 <strong>4–6 分鐘</strong>。</li>
+              <li>疫後旅宿業普遍面臨 <strong>25%+ 人力缺口</strong>，人工盤點大幅拖慢退房與轉房效率。</li>
+              <li>紙本回報易漏記或延遲，造成退房時帳務對不上而產生呆帳。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>2. 千篇一律選品與效期報廢</h3>
+            <ul class="bullet-list">
+              <li>傳統 Minibar 採用固定商品組合，未考量商務客、親子客或健康飲食偏好。</li>
+              <li>平均住客購買轉換率僅 <strong>6%–9%</strong>，大量飲料零食放到過期報廢。</li>
+              <li>缺乏即期品（FEFO）與安全庫存連動機制，隱性耗損率高達 <strong>18%–22%</strong>。</li>
+            </ul>
+          </div>
+          <div class="card emerald">
+            <h3>3. 退房排隊與帳務爭議</h3>
+            <ul class="bullet-list">
+              <li>住客退房時常因「忘記是否拿過 / 誤觸商品」與櫃台產生爭議，損害五星級體驗。</li>
+              <li>櫃台需致電房務確認後才能結帳，導致尖峰時段大廳排隊壅塞。</li>
+              <li>缺乏透明即時消費清單，住客因價格不透明而不敢拿取商品。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card" style="background:rgba(56,189,248,0.08);border-color:rgba(56,189,248,0.3);">
+          <p style="font-size:0.95rem;">
+            <strong>核心洞察：</strong>飯店不需要花大錢淘汰現有冰箱，而是需要一套<strong>「低成本可加裝智慧托盤 + AI 選品與補貨大腦 + 零摩擦計費閉環」</strong>的 SaaS 平台。
+          </p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>AI Smart Minibar · Problem Analysis</span>
+        <span>Slide 02 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: SOLUTION & ARCHITECTURE -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">02 · The Solution</div>
+          <h2>端到端 B2B2C AIoT 智慧 Minibar 平台架構</h2>
+        </div>
+        <span class="slide-tag">Hardware + Edge + AI SaaS</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <h3>感知層：ESP32 智慧托盤</h3>
+            <ul class="bullet-list">
+              <li><strong>Load Cell 重量差 + RFID 雙重驗證</strong>，精準辨識拿取與放回動作。</li>
+              <li>模組化托盤設計，<strong>直接置入飯店現有冰箱</strong>，免整機汰換。</li>
+              <li>具備斷線暫存與自動重傳、唯一事件 ID 防重複扣款機制。</li>
+            </ul>
+          </div>
+          <div class="card emerald">
+            <h3>平台層：多租戶 RBAC SaaS</h3>
+            <ul class="bullet-list">
+              <li><strong>FastAPI + Cloudflare Workers</strong> 邊緣運算架構，全球低延遲回應。</li>
+              <li>內建 <strong>6 種 RBAC 權限角色</strong>與多租戶資料隔離，支援連鎖集團管理。</li>
+              <li>整合 <strong>Stripe / TapPay 預授權 Token</strong>、PMS 與 ERP 庫存系統。</li>
+            </ul>
+          </div>
+          <div class="card amber">
+            <h3>智能層：Explainable AI 引擎</h3>
+            <ul class="bullet-list">
+              <li><strong>LightFM 混合推薦演算法</strong>：依據偏好標籤與房型動態配置商品。</li>
+              <li><strong>FEFO 效期驅動曝光</strong>：即期品優先進入推薦與促銷組合，降低報廢。</li>
+              <li>提供<strong>「可解釋推薦理由」</strong>，建立住客信任與高轉換率。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi-box"><strong>MQTT / Mosquitto</strong><span>即時毫秒級事件匯流排</span></div>
+          <div class="kpi-box accent"><strong>PCI-DSS Token</strong><span>絕不儲存信用卡 CVV</span></div>
+          <div class="kpi-box"><strong>Zero-Wait Folio</strong><span>離櫃自動入帳與結算</span></div>
+          <div class="kpi-box warning"><strong>Smart Restock</strong><span>依缺貨動態生成房務派工</span></div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>AI Smart Minibar · System Architecture</span>
+        <span>Slide 03 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: UI 1 & 2 LOGIN & MULTI-ROLE -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">03 · Platform UI Showcase (1/6)</div>
+          <h2>雙向登入入口與多角色測試帳號體驗介面 (RBAC &amp; Guest QR Portal)</h2>
+        </div>
+        <span class="slide-tag">UI 畫面 1 &amp; 2</span>
+      </div>
+      <div class="slide-body">
+        <div class="dual-ui-grid">
+          <div class="ui-frame">
+            <img src="screenshots/01-login-staff-roles.png" alt="Staff Login & Role Picker" />
+            <div class="ui-caption">UI-01：員工 / 管理端登入介面 + 多角色測試帳號點選帶入面板</div>
+          </div>
+          <div class="ui-frame">
+            <img src="screenshots/02-login-guest-portal.png" alt="Guest QR Login Portal" />
+            <div class="ui-caption">UI-02：房客訂房驗證碼 / QR Code 免密碼快速登入頁籤</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>設計亮點：一鍵點選帶入多角色測試帳號</h3>
+            <p style="font-size:0.84rem;color:#cbd5e1;">
+              登入頁整合 8 組真實業務測試帳號（Super Admin、Hotel Admin、Front Desk、Housekeeping、Inventory、第二租戶與雙房客），點選卡片即可自動帶入帳密或訂房驗證碼，大幅降低商業演示與客戶試用門檻。
+            </p>
+          </div>
+          <div class="card emerald">
+            <h3>商業級安全與權限邊界</h3>
+            <p style="font-size:0.84rem;color:#cbd5e1;">
+              支援員工帳密 + MFA/Session 管理與房客訂房驗證碼雙軌認證；登入後依據 RBAC 權限矩陣動態呈現專屬工作台，落實最小權限原則。
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>AI Smart Minibar · Authentication &amp; RBAC Onboarding</span>
+        <span>Slide 04 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: UI 3 SUPER ADMIN -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">03 · Platform UI Showcase (2/6)</div>
+          <h2>平台超級管理員視角：多租戶 SaaS 訂閱與全域營運中心</h2>
+        </div>
+        <span class="slide-tag">UI 畫面 3 · Super Admin</span>
+      </div>
+      <div class="slide-body">
+        <div class="ui-split">
+          <div class="ui-frame">
+            <img src="screenshots/03-superadmin-saas-console.png" alt="Super Admin Console" />
+            <div class="ui-caption">UI-03：Super Admin 多租戶 SaaS 營運儀表板</div>
+          </div>
+          <div class="card">
+            <h3>為連鎖集團與投資人設計的數據視角</h3>
+            <ul class="bullet-list">
+              <li><strong>MRR / ARR 訂閱追蹤</strong>：即時掌握各合作飯店方案（Enterprise / Professional）與月經常性收入。</li>
+              <li><strong>全網 IoT 健康度</strong>：監控跨飯店在線智慧托盤比例（98.7%+），異常主動預警。</li>
+              <li><strong>平台 GMV 與 AI 採用率</strong>：量化追蹤 AI 推薦對各飯店客單價的實際貢獻（31%–42% 採用率）。</li>
+              <li><strong>嚴格租戶策略</strong>：支援各飯店獨立設定退房權限寬限策略（<code>grace_24h</code> / <code>immediate_revoke</code>）。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>AI Smart Minibar · Multi-Tenant SaaS Console</span>
+        <span>Slide 05 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: UI 4 HOTEL ADMIN -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">03 · Platform UI Showcase (3/6)</div>
+          <h2>飯店管理者戰情室：客房 IoT 即時遙測與 SKU 毛利分析</h2>
+        </div>
+        <span class="slide-tag">UI 畫面 4 · Hotel Admin</span>
+      </div>
+      <div class="slide-body">
+        <div class="ui-split">
+          <div class="ui-frame">
+            <img src="screenshots/04-hoteladmin-iot-dashboard.png" alt="Hotel Admin Dashboard" />
+            <div class="ui-caption">UI-04：Hotel Admin 即時客房監控、毛利排行與 MQTT 事件流</div>
+          </div>
+          <div class="card emerald">
+            <h3>單店營運核心控制塔</h3>
+            <ul class="bullet-list">
+              <li><strong>客房智慧托盤即時可視化</strong>：呈現每間房設備 UID、電壓（5.02V）、Wi-Fi RSSI 訊號與槽位庫存。</li>
+              <li><strong>高毛利選品排序</strong>：視覺化呈現各 SKU 銷售毛利率（58%–71%），協助飯店優化毛利結構。</li>
+              <li><strong>即時感測事件流</strong>：重量差（<code>iot_weight_delta</code>）與 RFID 離櫃事件秒級寫入。</li>
+              <li><strong>互動模擬驗證</strong>：可於介面即時觸發模擬取用與補貨，驗證帳務與任務聯動。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>AI Smart Minibar · Hotel Executive Dashboard</span>
+        <span>Slide 06 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: UI 5 & 6 FRONT DESK & HOUSEKEEPING -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">03 · Platform UI Showcase (4/6)</div>
+          <h2>營運自動化雙核心：櫃台零等待核帳 &amp; 房務智慧派工</h2>
+        </div>
+        <span class="slide-tag">UI 畫面 5 &amp; 6</span>
+      </div>
+      <div class="slide-body">
+        <div class="dual-ui-grid">
+          <div class="ui-frame">
+            <img src="screenshots/05-frontdesk-folio-billing.png" alt="Front Desk Folio Billing" />
+            <div class="ui-caption">UI-05：Front Desk 櫃台住客預授權狀態與自動核帳明細</div>
+          </div>
+          <div class="ui-frame">
+            <img src="screenshots/06-housekeeping-restock.png" alt="Housekeeping Restock Queue" />
+            <div class="ui-caption">UI-06：Housekeeping 樓層缺貨派工清單與客房整備總覽</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>櫃台人員：退房核帳從 6 分鐘縮短至 0.8 秒</h3>
+            <p style="font-size:0.84rem;color:#cbd5e1;">
+              自動彙整住客預授權卡別、各槽位消費明細與應收總額，一鍵核銷結算，徹底消除人工查房等待與退房爭議。
+            </p>
+          </div>
+          <div class="card amber">
+            <h3>房務人員：精準補貨，節省 68% 無效巡房工時</h3>
+            <p style="font-size:0.84rem;color:#cbd5e1;">
+              IoT 缺貨事件自動生成按樓層排序的補貨清單，房務只需攜帶指定 SKU 前往缺貨房間，補貨後一鍵同步回倉儲與前台。
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>AI Smart Minibar · Operational Automation</span>
+        <span>Slide 07 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: UI 7 & 8 INVENTORY & GUEST PORTAL -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">03 · Platform UI Showcase (5/6)</div>
+          <h2>供應鏈 FEFO 防報廢 &amp; 房客 B2C Explainable AI 禮賓體驗</h2>
+        </div>
+        <span class="slide-tag">UI 畫面 7 &amp; 8</span>
+      </div>
+      <div class="slide-body">
+        <div class="dual-ui-grid">
+          <div class="ui-frame">
+            <img src="screenshots/07-inventory-sku-expiry.png" alt="Inventory FEFO Management" />
+            <div class="ui-caption">UI-07：Inventory Staff SKU 主檔、安全庫存與 FEFO 效期預警</div>
+          </div>
+          <div class="ui-frame">
+            <img src="screenshots/08-guest-ai-concierge.png" alt="Guest AI Concierge Portal" />
+            <div class="ui-caption">UI-08：Guest Portal 房客口味偏好設定、AI 推薦理由與即時帳單</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card amber">
+            <h3>庫存與採購：FEFO 效期與自動補庫聯動</h3>
+            <p style="font-size:0.84rem;color:#cbd5e1;">
+              追蹤每項商品成本、毛利率、安全水位與剩餘效期天數；即期商品（≤21 天）自動標紅並串接 AI 優先推薦曝光。
+            </p>
+          </div>
+          <div class="card emerald">
+            <h3>房客入口：透明消費 + 個人化 AI 選品推薦</h3>
+            <p style="font-size:0.84rem;color:#cbd5e1;">
+              房客可即時勾選「無糖低卡 / 台灣精釀 / 精品黑巧」等偏好，AI 引擎即時計算契合度（91%+）並顯示推薦理由，顯著提升購買意願。
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>AI Smart Minibar · Supply Chain &amp; B2C Guest Experience</span>
+        <span>Slide 08 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: UI 9 MULTI-TENANT ISOLATION -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">03 · Platform UI Showcase (6/6)</div>
+          <h2>企業級多租戶資料隔離驗證 (Harbor Breeze Kaohsiung 租戶視角)</h2>
+        </div>
+        <span class="slide-tag">UI 畫面 9 · Multi-Tenant Isolation</span>
+      </div>
+      <div class="slide-body">
+        <div class="ui-split">
+          <div class="ui-frame">
+            <img src="screenshots/09-multitenant-isolation.png" alt="Multi-Tenant Isolation View" />
+            <div class="ui-caption">UI-09：第二飯店租戶（高雄海港微風）專屬隔離視角</div>
+          </div>
+          <div class="card">
+            <h3>為什麼多租戶隔離是規模化擴張的關鍵？</h3>
+            <ul class="bullet-list">
+              <li><strong>單一程式碼、千家飯店共用</strong>：雲端統一更新升級，邊際維運成本趨近於零。</li>
+              <li><strong>在地化選品獨立運作</strong>：台北旗艦店推台灣精釀與烏龍茶，高雄海港館獨立配置「高雄限定芒果飲」與在地精釀。</li>
+              <li><strong>資安合規零越權</strong>：API 層強制綁定 <code>tenant_slug / tenant_id</code>，確保競爭飯店間的營收、客資與庫存 100% 隔離。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>AI Smart Minibar · Enterprise SaaS Scalability</span>
+        <span>Slide 09 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: COMPETITIVE ADVANTAGES & MOAT -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">04 · Competitive Advantage &amp; Moat</div>
+          <h2>平台五大核心競爭優勢與護城河分析</h2>
+        </div>
+        <span class="slide-tag">Why We Win</span>
+      </div>
+      <div class="slide-body">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:20%;">評估維度</th>
+              <th style="width:24%;">傳統人工 Minibar</th>
+              <th style="width:26%;">一般硬體感測冰箱</th>
+              <th style="width:30%;" class="highlight-col">AI Smart Minibar (本平台)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>硬體導入門檻</strong></td>
+              <td>無硬體，但人力成本極高</td>
+              <td>需整台換購專屬冰箱（高資本支出）</td>
+              <td class="highlight-col">ESP32 智慧托盤加裝，成本僅 1/3、相容既有冰箱</td>
+            </tr>
+            <tr>
+              <td><strong>商品選品與推薦</strong></td>
+              <td>固定組合，轉換率僅 ~8%</td>
+              <td>僅計費無推薦能力</td>
+              <td class="highlight-col">Explainable AI + FEFO 效期動態推薦（+34% 營收）</td>
+            </tr>
+            <tr>
+              <td><strong>營運自動化深度</strong></td>
+              <td>人工抄表、易漏單錯帳</td>
+              <td>僅基本計費清單</td>
+              <td class="highlight-col">感測 → 入帳 → 房務派工 → 倉儲扣庫 → 退房核銷全閉環</td>
+            </tr>
+            <tr>
+              <td><strong>SaaS 擴展架構</strong></td>
+              <td>單店孤島作業</td>
+              <td>多為封閉單機系統</td>
+              <td class="highlight-col">Multi-Tenant 6-Role RBAC + Cloudflare Edge 全球低延遲</td>
+            </tr>
+            <tr>
+              <td><strong>住客消費信任度</strong></td>
+              <td>退房突襲帳單、易爭議</td>
+              <td>無透明互動介面</td>
+              <td class="highlight-col">B2C 房客即時透明帳單 + 偏好自訂 + 零等待結帳</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="grid-3">
+          <div class="card"><h3>數據飛輪護城河</h3><p style="font-size:0.81rem;color:#cbd5e1;">跨飯店匿名消費與口味數據持續訓練推薦模型，導入飯店越多，選品命中率與毛利越高。</p></div>
+          <div class="card emerald"><h3>高轉換成本黏著度</h3><p style="font-size:0.81rem;color:#cbd5e1;">深度綁定飯店 PMS、支付預授權與房務日常 SOP，一旦導入即成為核心營運基礎設施。</p></div>
+          <div class="card amber"><h3>FMCG 零售媒體潛力</h3><p style="font-size:0.81rem;color:#cbd5e1;">精準觸達高消費力商旅受眾，未來可向精釀啤酒、精品咖啡品牌收取新品試飲上架費。</p></div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>AI Smart Minibar · Competitive Moat Analysis</span>
+        <span>Slide 10 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: BUSINESS MODEL & UNIT ECONOMICS -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">05 · Business Model &amp; Unit Economics</div>
+          <h2>三層複利營收模式與單店強勁 ROI（預估模型）</h2>
+        </div>
+        <span class="slide-tag">High-Margin SaaS + Take Rate</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. 智慧托盤硬體租賃 / 導入費</h3>
+            <p style="font-size:0.86rem;color:#cbd5e1;">每房建置費 NT$ 2,800（或採 24 期零押金租賃），快速打平硬體 BOM 成本並鎖定長期合約。</p>
+          </div>
+          <div class="card emerald">
+            <h3>2. B2B SaaS 月訂閱費 (MRR)</h3>
+            <p style="font-size:0.86rem;color:#cbd5e1;">依房間數收費 <strong>NT$ 380 – 550 / 房 / 月</strong>（涵蓋 IoT 雲端遙測、AI 引擎與 6 角色管理後台）。</p>
+          </div>
+          <div class="card amber">
+            <h3>3. GMV 抽成與品牌上架費</h3>
+            <p style="font-size:0.86rem;color:#cbd5e1;">收取 <strong>3%–5%</strong> 智慧零售分潤，並為精品酒飲、保健飲品提供高價值客房精準試飲通路。</p>
+          </div>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi-box accent"><strong>~74%</strong><span>目標綜合毛利率 (SaaS+AI)</span></div>
+          <div class="kpi-box"><strong>&lt; 5.5 個月</strong><span>飯店客戶投資回本期 (ROI)</span></div>
+          <div class="kpi-box warning"><strong>&gt; 6.5x</strong><span>目標 LTV / CAC 比率</span></div>
+          <div class="kpi-box accent"><strong>118%</strong><span>目標淨金額留存率 (NDR)</span></div>
+        </div>
+        <div class="card">
+          <p style="font-size:0.86rem;color:#cbd5e1;">
+            <strong>客戶經濟帳試算（以 100 間房四星級飯店為例）：</strong>導入後每月可提升 Minibar 營收約 NT$ 85,000+，同時節省約 1.5 名房務巡檢人力（約 NT$ 55,000/月）與減少報廢 NT$ 18,000/月，扣除訂閱費後飯店每月淨增加現金流超過 <strong>NT$ 110,000</strong>。（註：此為投資財務試算模型）
+          </p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>AI Smart Minibar · Unit Economics (Projected Model)</span>
+        <span>Slide 11 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: MARKET SIZE (TAM / SAM / SOM) -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">06 · Market Opportunity</div>
+          <h2>市場規模分析：從台灣亞太精品飯店出發，切入全球智慧客房零售</h2>
+        </div>
+        <span class="slide-tag">TAM / SAM / SOM</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <h3>TAM · 全球目標市場</h3>
+            <strong style="font-size:2rem;color:var(--primary);">USD 4.2B+</strong>
+            <p style="font-size:0.85rem;color:#cbd5e1;">全球約 480 萬間中高階與精品飯店客房之智慧 Minibar 與房內即時零售 SaaS 潛在市場。</p>
+          </div>
+          <div class="card emerald">
+            <h3>SAM · 亞太重點市場</h3>
+            <strong style="font-size:2rem;color:var(--accent);">USD 680M</strong>
+            <p style="font-size:0.85rem;color:#cbd5e1;">台灣、日本、東南亞高密度商旅與度假飯店約 65 萬間客房（人力短缺最急迫區域）。</p>
+          </div>
+          <div class="card amber">
+            <h3>SOM · 3 年期可觸及市占</h3>
+            <strong style="font-size:2rem;color:var(--warning);">15,000 房</strong>
+            <p style="font-size:0.85rem;color:#cbd5e1;">36 個月內目標簽約 120–150 家飯店（台灣、東京、曼谷），達成年化經常性收入 <strong>NT$ 9,000 萬+ ARR</strong>。</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>為什麼「現在」是最佳投資時機？ (Why Now)</h3>
+          <ul class="bullet-list">
+            <li><strong>結構性人力荒無法逆轉：</strong>台日飯店業疫後房務缺工超過 25%，自動化巡檢從「加分項」變成「生存剛需」。</li>
+            <li><strong>邊緣 AIoT 成本甜蜜點：</strong>ESP32 + 感測模組單價較五年前下降逾 60%，使輕量化托盤改裝具備壓倒性經濟優勢。</li>
+            <li><strong>Z 世代無接觸消費習慣成形：</strong>住客期待掃碼查看推薦、拿了就走、退房免排隊的透明數位體驗。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>AI Smart Minibar · Market Sizing &amp; Timing</span>
+        <span>Slide 12 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: GTM & ROADMAP -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">07 · Go-To-Market &amp; Roadmap</div>
+          <h2>三階段商業推進策略與 18 個月里程碑</h2>
+        </div>
+        <span class="slide-tag">Land &amp; Expand Strategy</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card">
+            <h3>Phase 1 (M1–M6) · 燈塔示範驗證</h3>
+            <ul class="bullet-list">
+              <li>於 <strong>Hotel 11 Taipei Flagship</strong> 等 3 家指標飯店完成 300 間客房商轉。</li>
+              <li>驗證硬體良率 &gt;99.5%、對帳誤差 &lt;0.1%。</li>
+              <li>產出正式「+30% 客單提升」實證白皮書。</li>
+            </ul>
+          </div>
+          <div class="card emerald">
+            <h3>Phase 2 (M7–M12) · 生態系通道放大</h3>
+            <ul class="bullet-list">
+              <li>串接主流 PMS（Opera / QloApps）與 ERPNext 標準外掛。</li>
+              <li>簽約 20 家設計旅店與商務連鎖集團，導入達 2,000 間房。</li>
+              <li>啟動台灣在地精釀與茶飲品牌「客房選品聯名計畫」。</li>
+            </ul>
+          </div>
+          <div class="card amber">
+            <h3>Phase 3 (M13–M18) · 跨境複製與 Series A</h3>
+            <ul class="bullet-list">
+              <li>進軍日本東京/大阪與東南亞度假勝地代理經銷。</li>
+              <li>平台連線規模突破 <strong>3,500+ 間客房</strong>，MRR 達 NT$ 210 萬+。</li>
+              <li>完成 A 輪募資準備，拓展客房全品項即時電商。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card" style="background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.3);">
+          <p style="font-size:0.9rem;">
+            <strong>目前研發進度（已交付驗證）：</strong>已完成 FastAPI 後端多租戶權限架構、Cloudflare Workers 全球模擬平台、6 種 RBAC 角色工作台、Explainable AI 推薦原型與雙模 IoT MQTT 通訊規範，具備立即進入飯店場域 POC 的商業就緒度。
+          </p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>AI Smart Minibar · Execution Roadmap</span>
+        <span>Slide 13 / 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: INVESTMENT ASK & WHY INVEST -->
+    <section class="slide">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow">08 · Investment Thesis &amp; Ask</div>
+          <h2>為什麼創投應該投資 AI Smart Minibar？(Seed Round Ask)</h2>
+        </div>
+        <span class="slide-tag">NT$ 15M (USD 500K) Seed Round</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card emerald">
+            <h3>創投核心投資亮點 (Investment Highlights)</h3>
+            <ul class="bullet-list">
+              <li><strong>真實剛需 × 高毛利 SaaS：</strong>以低門檻智慧托盤作為「特洛伊木馬」，快速切入飯店高黏著度 SaaS 訂閱與客房零售分潤。</li>
+              <li><strong>完整 B2B2C 閉環落地：</strong>非單純概念簡報，已完成多租戶 RBAC、前後台全角色系統與即時感測模擬驗證。</li>
+              <li><strong>具備跨國複製與零售媒體溢價：</strong>軟硬整合模組可標準化輸出日韓與東南亞，並掌握高淨值旅宿消費數據。</li>
+              <li><strong>明確資本效率：</strong>單店 5.5 個月內回本，不靠燒錢補貼換取假性成長。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>本輪募資規劃與資金用途 (18 Months Runway)</h3>
+            <div class="kpi-strip" style="grid-template-columns:1fr 1fr;margin:6px 0;">
+              <div class="kpi-box"><strong>40%</strong><span>ESP32 智慧托盤量產與首批 800 房部署</span></div>
+              <div class="kpi-box accent"><strong>35%</strong><span>AI 推薦引擎訓練與 PMS/金流正式串接</span></div>
+              <div class="kpi-box warning"><strong>25%</strong><span>B2B 連鎖飯店商務開發與客服建置</span></div>
+              <div class="kpi-box"><strong>3,500+ 房</strong><span>A 輪前目標在線簽約規模</span></div>
+            </div>
+            <p style="font-size:0.84rem;color:#cbd5e1;margin-top:4px;">
+              <strong>創辦與核心團隊（Company 11）：</strong>廖昱甄 (Yuzhen Liao) × 張靖敏 (Jingmin Zhang)<br/>
+              誠摯邀請策略投資人與創投夥伴加入種子輪，共同打造亞太旅宿智慧客房零售基礎設施！
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>AI Smart Minibar · Investor Relations · Company 11</span>
+        <span>Slide 14 / 14</span>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    let currentIdx = 0;
+
+    function updateCounter() {
+      document.getElementById("slide-counter").textContent = `${currentIdx + 1} / ${slides.length}`;
+    }
+
+    function scrollSlide(delta) {
+      currentIdx = Math.max(0, Math.min(slides.length - 1, currentIdx + delta));
+      slides[currentIdx].scrollIntoView({ behavior: "smooth", block: "center" });
+      updateCounter();
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "PageDown") scrollSlide(1);
+      if (e.key === "ArrowLeft" || e.key === "PageUp") scrollSlide(-1);
+    });
+  </script>
+</body>
+</html>

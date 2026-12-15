@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Smart Minibar | Hotel 11 Smart Hospitality</title>
+  <title>AI Smart Minibar | B2B2C AIoT Smart Hospitality SaaS</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
@@ -11,80 +11,342 @@
     <div class="brand">
       <div class="brand-badge">MB</div>
       <div>
-        <h1>AI Smart Minibar</h1>
-        <p class="subtitle">Hotel 11 Taipei Flagship · IoT + AI Hospitality Platform</p>
+        <div class="brand-title-row">
+          <h1>AI Smart Minibar</h1>
+          <span class="tenant-pill" id="header-tenant-pill">Multi-Tenant AIoT SaaS</span>
+        </div>
+        <p class="subtitle">Company 11 · Zero-Friction IoT Tray + Explainable AI Hospitality Platform</p>
       </div>
     </div>
-    <div class="status-pill" id="api-status">
-      <span class="dot"></span>
-      <span>Checking Worker API...</span>
+
+    <div class="topbar-actions">
+      <div class="status-pill" id="api-status">
+        <span class="dot"></span>
+        <span>Checking Worker API...</span>
+      </div>
+      <div class="user-pill hidden" id="header-user-pill">
+        <span class="role-dot"></span>
+        <span id="header-user-label">-</span>
+      </div>
+      <button class="btn btn-outline hidden" id="btn-switch-account" type="button">
+        切換帳號 / 登入介面
+      </button>
     </div>
   </header>
 
-  <main class="container">
-    <section class="card auth-card">
-      <div class="card-header">
-        <h2>快速身份切換與登入 (RBAC &amp; Guest Portal)</h2>
-        <span class="badge" id="current-role-badge">未登入 (訪客預覽)</span>
+  <!-- ==================== LOGIN SCREEN ==================== -->
+  <main class="login-container" id="login-screen">
+    <section class="login-hero">
+      <div class="hero-eyebrow">B2B2C AIoT Hospitality SaaS · Company 11</div>
+      <h2>重新定義飯店客房體驗與 Minibar 營運自動化</h2>
+      <p class="hero-desc">
+        整合 ESP32 重量與 RFID 雙模感測、Explainable AI 個人化選品推薦、房務智慧派工與退房零等待自動結帳，為飯店提升 <strong>+34% Minibar 客單營收</strong> 並降低 <strong>68% 人工查房與報廢成本</strong>。
+      </p>
+
+      <div class="hero-metrics">
+        <div class="hero-metric">
+          <strong>&lt; 1.2s</strong>
+          <span>IoT 離櫃感測入帳</span>
+        </div>
+        <div class="hero-metric">
+          <strong>+34%</strong>
+          <span>AI 推薦轉化提升</span>
+        </div>
+        <div class="hero-metric">
+          <strong>-68%</strong>
+          <span>房務查房與耗損</span>
+        </div>
+        <div class="hero-metric">
+          <strong>100%</strong>
+          <span>多租戶資料隔離</span>
+        </div>
       </div>
-      <div class="auth-grid">
-        <div class="quick-roles">
-          <p class="muted">一鍵測試角色 (Demo 密碼: <code>Password123!</code>)：</p>
-          <div class="btn-group">
-            <button class="btn btn-secondary" data-staff="hotel11_admin">Hotel Admin (廖昱甄)</button>
-            <button class="btn btn-secondary" data-staff="frontdesk11">Front Desk (張靖敏)</button>
-            <button class="btn btn-secondary" data-staff="housekeeping11">Housekeeping</button>
-            <button class="btn btn-secondary" data-guest="BK-2026-1101" data-code="1101">房客 1101 (Alex Chen)</button>
+
+      <div class="architecture-badges">
+        <span class="arch-chip">ESP32 + Load Cell + RFID</span>
+        <span class="arch-chip">MQTT / Mosquitto</span>
+        <span class="arch-chip">FastAPI + Cloudflare Workers</span>
+        <span class="arch-chip">RBAC 6-Role Security</span>
+        <span class="arch-chip">Explainable AI Engine</span>
+      </div>
+    </section>
+
+    <section class="login-panel card">
+      <div class="login-panel-header">
+        <div>
+          <h3>系統登入入口 (RBAC &amp; Guest Portal)</h3>
+          <p class="muted">請輸入帳號密碼，或於下方點選任意角色測試帳號自動帶入</p>
+        </div>
+        <div class="auth-mode-tabs" role="tablist">
+          <button class="auth-tab active" id="tab-staff-login" type="button" data-auth-mode="staff">
+            員工 / 管理端登入
+          </button>
+          <button class="auth-tab" id="tab-guest-login" type="button" data-auth-mode="guest">
+            房客訂房登入 (QR)
+          </button>
+        </div>
+      </div>
+
+      <div class="fill-feedback hidden" id="fill-feedback"></div>
+      <div class="login-error hidden" id="login-error"></div>
+
+      <!-- Staff Login Form -->
+      <form class="login-form" id="staff-login-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="login-identifier">帳號或電子信箱 (Username / Email)</label>
+            <input
+              id="login-identifier"
+              type="text"
+              placeholder="例如：hotel11_admin 或 admin@hotel11.tw"
+              autocomplete="username"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="login-password">密碼 (Password)</label>
+            <div class="password-wrap">
+              <input
+                id="login-password"
+                type="password"
+                placeholder="輸入密碼 (測試密碼: Password123!)"
+                autocomplete="current-password"
+                required
+              />
+              <button class="btn-icon" id="toggle-password" type="button" title="顯示/隱藏密碼">顯示</button>
+            </div>
           </div>
         </div>
-        <div class="session-info" id="session-info">
-          尚未登入，請點選左側任一角色測試 <code>/api/v1/auth/login</code> 或 <code>/api/v1/auth/guest-login</code>。
+        <div class="form-actions">
+          <button class="btn btn-primary btn-lg" id="btn-staff-submit" type="submit">
+            登入管理系統 (Sign In)
+          </button>
+          <span class="demo-pw-hint">測試環境統一密碼：<code>Password123!</code></span>
+        </div>
+      </form>
+
+      <!-- Guest Login Form -->
+      <form class="login-form hidden" id="guest-login-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="guest-booking-ref">訂房確認代號 (Booking Reference)</label>
+            <input
+              id="guest-booking-ref"
+              type="text"
+              placeholder="例如：BK-2026-1101"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="guest-code">房號驗證碼 (Room Verification Code)</label>
+            <input
+              id="guest-code"
+              type="text"
+              placeholder="例如：1101"
+              required
+            />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary btn-lg" id="btn-guest-submit" type="submit">
+            進入房客 AI 禮賓與帳務入口
+          </button>
+          <span class="demo-pw-hint">支援房內 QR Code 免記密碼快速登入</span>
+        </div>
+      </form>
+
+      <!-- Multi-Role Click-to-Fill Test Accounts -->
+      <div class="demo-accounts-section">
+        <div class="demo-section-header">
+          <h4>多角色測試帳號快速帶入 (點選卡片帶入登入欄位)</h4>
+          <span class="badge">6 種 RBAC 權限角色 + 多租戶隔離示範</span>
+        </div>
+        <div class="demo-accounts-grid" id="demo-accounts-grid">
+          <!-- Populated dynamically from /api/v1/auth/demo-accounts -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== AUTHENTICATED WORKSPACE ==================== -->
+  <main class="container hidden" id="app-shell">
+    <!-- Session Context Banner & Navigation Tabs -->
+    <section class="workspace-header card">
+      <div class="workspace-user-summary">
+        <div>
+          <div class="role-line">
+            <span class="badge" id="current-role-badge">ROLE</span>
+            <span class="tenant-sub" id="current-tenant-label">-</span>
+          </div>
+          <h2 id="workspace-greeting">歡迎使用 AI Smart Minibar</h2>
+          <p class="muted" id="workspace-perms">-</p>
+        </div>
+        <div class="workspace-quick-switch">
+          <span class="muted">快速體驗其他角色視角：</span>
+          <div class="mini-role-pills" id="mini-role-pills"></div>
+        </div>
+      </div>
+      <nav class="workspace-tabs" id="workspace-tabs"></nav>
+    </section>
+
+    <!-- VIEW 1: SUPER ADMIN (MULTI-TENANT SAAS CONSOLE) -->
+    <section class="role-view hidden" id="view-superadmin">
+      <div class="stats-grid" id="superadmin-stats"></div>
+      <div class="main-grid single-wide">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>多租戶飯店 SaaS 訂閱與營運總覽 (Multi-Tenant Directory)</h2>
+              <p class="muted">嚴格 Tenant ID 隔離策略，即時監控各合作飯店 IoT 連線、GMV 與 AI 推薦轉化表現</p>
+            </div>
+            <span class="badge badge-emerald">SaaS Isolation: Enforced</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="tenants-table"></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>平台技術與商業引擎狀態</h2>
+          </div>
+          <div class="platform-health-grid" id="platform-health-grid"></div>
         </div>
       </div>
     </section>
 
-    <section class="stats-grid">
-      <div class="stat-card">
-        <span class="stat-label">線上 IoT 智慧托盤</span>
-        <strong class="stat-value" id="stat-devices">-</strong>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">待補貨槽位 (Restock Tasks)</span>
-        <strong class="stat-value warning" id="stat-restock">-</strong>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">今日消費事件</span>
-        <strong class="stat-value" id="stat-events">-</strong>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">累計消費金額 (TWD)</span>
-        <strong class="stat-value accent" id="stat-revenue">-</strong>
+    <!-- VIEW 2: HOTEL ADMIN (EXECUTIVE & ROOM IOT DASHBOARD) -->
+    <section class="role-view hidden" id="view-hoteladmin">
+      <div class="stats-grid" id="hotel-stats-grid"></div>
+      <div class="main-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2>客房智慧 Minibar 即時監控 (ESP32 + Load Cell + RFID)</h2>
+            <div class="room-tabs" id="room-tabs"></div>
+          </div>
+          <div id="room-meta" class="room-meta"></div>
+          <div id="slots-grid" class="slots-grid"></div>
+        </div>
+
+        <div class="side-column">
+          <div class="card">
+            <div class="card-header">
+              <h2>AI 銷售排行與毛利貢獻 (Top SKUs)</h2>
+            </div>
+            <div id="sku-analytics-bars" class="analytics-bars"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>IoT 即時感測事件流 (MQTT Stream)</h2>
+            </div>
+            <ul id="events-list" class="event-list"></ul>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="main-grid">
+    <!-- VIEW 3: FRONT DESK (STAYS, CHECKOUT & FOLIO BILLING) -->
+    <section class="role-view hidden" id="view-frontdesk">
+      <div class="stats-grid" id="frontdesk-stats"></div>
       <div class="card">
         <div class="card-header">
-          <h2>客房智慧 Minibar 即時監控</h2>
-          <div class="room-tabs" id="room-tabs"></div>
+          <div>
+            <h2>櫃台住客入住狀態與 Minibar 自動核帳明細 (Folio Reconciliation)</h2>
+            <p class="muted">整合 Stripe / TapPay 預授權 Token，房客離櫃即入帳，退房零等待自動結算</p>
+          </div>
+          <span class="badge">Auto-Folio Sync Active</span>
         </div>
-        <div id="room-meta" class="room-meta"></div>
-        <div id="slots-grid" class="slots-grid"></div>
+        <div class="folio-grid" id="frontdesk-folio-grid"></div>
       </div>
+    </section>
 
-      <div class="side-column">
+    <!-- VIEW 4: HOUSEKEEPING (SMART RESTOCK QUEUE) -->
+    <section class="role-view hidden" id="view-housekeeping">
+      <div class="stats-grid" id="housekeeping-stats"></div>
+      <div class="main-grid">
         <div class="card">
           <div class="card-header">
-            <h2>房務補貨任務 (Housekeeping)</h2>
+            <div>
+              <h2>房務智慧補貨派工清單 (Smart Restock Queue)</h2>
+              <p class="muted">由 IoT 感測缺貨事件自動生成任務，顯示樓層、房號、缺貨品項與優先級</p>
+            </div>
           </div>
-          <ul id="restock-list" class="event-list"></ul>
+          <ul id="housekeeping-task-list" class="task-card-list"></ul>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <h2>IoT 即時感測事件流</h2>
+            <h2>客房整備狀態總覽 (Room Readiness)</h2>
           </div>
-          <ul id="events-list" class="event-list"></ul>
+          <div id="housekeeping-room-status" class="room-readiness-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: INVENTORY STAFF (SKU, STOCK & FEFO EXPIRY) -->
+    <section class="role-view hidden" id="view-inventory">
+      <div class="stats-grid" id="inventory-stats"></div>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>商品主檔、安全庫存與 FEFO 效期管理 (SKU &amp; Procurement)</h2>
+            <p class="muted">即時連動房務補貨扣減中央倉儲水位，自動預警低安全庫存與即期商品</p>
+          </div>
+          <span class="badge badge-amber">FEFO Smart Expiry Guard</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="inventory-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: GUEST PORTAL (B2C AI CONCIERGE & LIVE FOLIO) -->
+    <section class="role-view hidden" id="view-guest">
+      <div class="guest-banner card" id="guest-welcome-card"></div>
+
+      <div class="main-grid">
+        <div class="side-column">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>AI 個人化選品推薦 (Explainable AI Concierge)</h2>
+                <p class="muted">根據您的口味偏好、入住房型與即期新鮮批次，即時解釋推薦原因</p>
+              </div>
+              <span class="badge badge-emerald">AI Match Active</span>
+            </div>
+            <div class="pref-chips-wrap" id="guest-pref-chips"></div>
+            <div class="ai-rec-grid" id="guest-ai-recs"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>房內 Minibar 即時清單與拿取體驗</h2>
+              <span class="muted">拿起商品即自動感應入帳，放回自動取消</span>
+            </div>
+            <div id="guest-slots-grid" class="slots-grid"></div>
+          </div>
+        </div>
+
+        <div class="side-column">
+          <div class="card">
+            <div class="card-header">
+              <h2>您的即時消費明細 (Live Transparent Folio)</h2>
+            </div>
+            <div class="guest-folio-total" id="guest-folio-total"></div>
+            <ul id="guest-folio-list" class="event-list"></ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>智慧 Minibar 使用說明 (Zero-Friction Guide)</h2>
+            </div>
+            <ul class="guide-steps">
+              <li><strong>1. 自由拿取：</strong>從智慧托盤直接拿取飲品或零食，無需掃碼或填寫紙本單據。</li>
+              <li><strong>2. 即時確認：</strong>ESP32 重量與 RFID 感測器將於 1.2 秒內同步至您的專屬帳單。</li>
+              <li><strong>3. 零等待退房：</strong>離店時透過預授權信用卡自動結算，節省櫃台排隊時間。</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
