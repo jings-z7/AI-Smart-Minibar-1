@@ -25,4 +25,6 @@ cd frontend
 npx wrangler deploy
 ```
 
-Live Demo: https://ai-smart-minibar-1.mandy073334.workers.dev
+Live Demo: https://ai-smart-minibar-1.mandy073334.workers.dev 
+
+
